@@ -1,6 +1,6 @@
 -- LAB 9: WINDOW FUNCTIONS
 
--- Show average, minimum, and maximum book prices in each genre.
+-- Show average, minimum, and maximum book prices in each genre
 SELECT genres.name,
        books.title,
        books.price,
@@ -18,7 +18,7 @@ INNER JOIN books
 ON books.genres_genre_id = genres.genre_id
 ORDER BY genres.genre_id, books.price;
 
--- Show average price, total price, and book count for each author.
+-- Show average price, total price, and book count for each author
 SELECT authors.name,
        books.title,
        books.price,
@@ -36,7 +36,7 @@ INNER JOIN books
 ON books.authors_author_id = authors.author_id
 ORDER BY authors.author_id, books.price DESC;
 
--- Show book count and price range for each publisher.
+-- Show book count and price range for each publisher
 SELECT publishers.publisher_id,
        publishers.name,
        books.title,
@@ -58,7 +58,7 @@ INNER JOIN books
 ON books.publishers_publisher_id = publishers.publisher_id
 ORDER BY publishers.publisher_id, books.price;
 
--- Show general statistics for all books.
+-- Show general statistics for all books
 SELECT books.title,
        books.price,
        ROUND(AVG(books.price) OVER (), 2) AS average_price_all,
@@ -69,7 +69,7 @@ SELECT books.title,
 FROM books
 ORDER BY books.price DESC;
 
--- Calculate a running total of book prices inside each genre.
+-- Calculate a running total of book prices inside each genre
 SELECT genres.name,
        books.title,
        books.publication_year,
@@ -84,7 +84,7 @@ INNER JOIN books
 ON books.genres_genre_id = genres.genre_id
 ORDER BY genres.genre_id, books.publication_year, books.book_id;
 
--- Calculate the moving average price of three books in each genre.
+-- Calculate the moving average price of three books in each genre
 SELECT genres.name,
        books.title,
        books.publication_year,
@@ -99,7 +99,7 @@ INNER JOIN books
 ON books.genres_genre_id = genres.genre_id
 ORDER BY genres.genre_id, books.publication_year, books.book_id;
 
--- Calculate a running total by publication year inside each genre.
+-- Calculate a running total by publication year inside each genre
 SELECT genres.name,
        books.title,
        books.publication_year,
@@ -114,7 +114,7 @@ INNER JOIN books
 ON books.genres_genre_id = genres.genre_id
 ORDER BY genres.genre_id, books.publication_year, books.book_id;
 
--- Count books and calculate average price for each genre and year.
+-- Count books and calculate average price for each genre and year
 SELECT genres.name,
        books.title,
        books.publication_year,
@@ -130,7 +130,7 @@ INNER JOIN books
 ON books.genres_genre_id = genres.genre_id
 ORDER BY genres.genre_id, books.publication_year, books.title;
 
--- Rank books by price inside each genre.
+-- Rank books by price inside each genre
 SELECT genres.name,
        books.title,
        books.price,
@@ -151,7 +151,7 @@ INNER JOIN books
 ON books.genres_genre_id = genres.genre_id
 ORDER BY genres.genre_id, books.price DESC;
 
--- Calculate each book's percentage of the total price in its genre.
+-- Calculate each book's percentage of the total price in its genre
 SELECT genres.name,
        books.title,
        books.price,

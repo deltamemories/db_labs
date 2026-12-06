@@ -1,13 +1,13 @@
 -- LAB 5: INSERTING DATA AND BASIC SELECT QUERIES
 
--- Add a genre that has no books.
+-- Add a genre that has no books
 INSERT INTO genres (name)
 SELECT 'Unused genre'
 WHERE NOT EXISTS (
     SELECT 1 FROM genres WHERE name = 'Unused genre'
 );
 
--- Add a fantasy book.
+-- Add a fantasy book
 INSERT INTO books
 (title, price, publication_year, genres_genre_id, authors_author_id, publishers_publisher_id)
 SELECT
@@ -19,7 +19,7 @@ SELECT
     (SELECT publisher_id FROM publishers WHERE name = 'HarperCollins' LIMIT 1)
 WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'The Hobbit');
 
--- Add a science fiction book.
+-- Add a science fiction book
 INSERT INTO books
 (title, price, publication_year, genres_genre_id, authors_author_id, publishers_publisher_id)
 SELECT
@@ -31,7 +31,7 @@ SELECT
     (SELECT publisher_id FROM publishers WHERE name = 'Penguin Books' LIMIT 1)
 WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = '1984');
 
--- Add a detective book.
+-- Add a detective book
 INSERT INTO books
 (title, price, publication_year, genres_genre_id, authors_author_id, publishers_publisher_id)
 SELECT
@@ -43,59 +43,59 @@ SELECT
     (SELECT publisher_id FROM publishers WHERE name = 'HarperCollins' LIMIT 1)
 WHERE NOT EXISTS (SELECT 1 FROM books WHERE title = 'Murder on the Orient Express');
 
--- Show all books.
+-- Show all books
 SELECT ALL *
 FROM books;
 
--- Show the three most expensive books.
+-- Show the three most expensive books
 SELECT title, price, publication_year
 FROM books
 ORDER BY price DESC
 LIMIT 3;
 
--- Show genre names that are used by books.
+-- Show genre names that are used by books
 SELECT DISTINCT genres.name
 FROM genres
 INNER JOIN books
 ON books.genres_genre_id = genres.genre_id;
 
--- Count all books.
+-- Count all books
 SELECT COUNT(*)
 FROM books;
 
--- Count books with a known price.
+-- Count books with a known price
 SELECT COUNT(price)
 FROM books;
 
--- Count different publishers represented in the book collection.
+-- Count different publishers represented in the book collection
 SELECT COUNT(DISTINCT publishers_publisher_id)
 FROM books;
 
--- Find the lowest book price.
+-- Find the lowest book price
 SELECT MIN(price)
 FROM books;
 
--- Find the highest book price.
+-- Find the highest book price
 SELECT MAX(price)
 FROM books;
 
--- Calculate the sum of all book prices.
+-- Calculate the sum of all book prices
 SELECT SUM(price)
 FROM books;
 
--- Calculate the average book price.
+-- Calculate the average book price
 SELECT AVG(price)
 FROM books;
 
--- Add 300 to each book price in the result.
+-- Add 300 to each book price in the result
 SELECT title, price, price + 300
 FROM books;
 
--- Calculate 10 percent of each book price.
+-- Calculate 10 percent of each book price
 SELECT title, price, price * 10 / 100
 FROM books;
 
--- Use string functions.
+-- Use string functions
 SELECT
     title,
     UPPER(title),
@@ -104,7 +104,7 @@ SELECT
     LEFT(title, 10)
 FROM books;
 
--- Use math functions.
+-- Use math functions
 SELECT
     title,
     price,
@@ -114,7 +114,7 @@ SELECT
     ABS(price - 1000)
 FROM books;
 
--- Use date and time functions.
+-- Use date and time functions
 SELECT
     title,
     CURRENT_DATE,
@@ -123,12 +123,12 @@ SELECT
     EXTRACT(YEAR FROM CURRENT_DATE)
 FROM books;
 
--- Join books and genres with FROM and WHERE.
+-- Join books and genres with FROM and WHERE
 SELECT books.title, genres.name
 FROM books, genres
 WHERE books.genres_genre_id = genres.genre_id;
 
--- Join books, genres, and authors.
+-- Join books, genres, and authors
 SELECT books.title, genres.name, authors.name
 FROM books
 INNER JOIN genres
@@ -136,7 +136,7 @@ ON books.genres_genre_id = genres.genre_id
 INNER JOIN authors
 ON books.authors_author_id = authors.author_id;
 
--- Show all genres and all matching books.
+-- Show all genres and all matching books
 SELECT
     genres.genre_id,
     genres.name,
@@ -146,20 +146,20 @@ FROM genres
 FULL JOIN books
 ON genres.genre_id = books.genres_genre_id;
 
--- Find genres that have no books.
+-- Find genres that have no books
 SELECT genres.name, books.book_id
 FROM genres
 LEFT JOIN books
 ON genres.genre_id = books.genres_genre_id
 WHERE books.book_id IS NULL;
 
--- Show all genres, including genres without books.
+-- Show all genres, including genres without books
 SELECT genres.name, books.book_id, books.title
 FROM books
 RIGHT JOIN genres
 ON books.genres_genre_id = genres.genre_id;
 
--- Find books with prices between 500 and 1500.
+-- Find books with prices between 500 and 1500
 SELECT title, price
 FROM books
 WHERE price > 500
@@ -167,7 +167,7 @@ AND price < 1500
 AND authors_author_id IS NOT NULL
 ORDER BY price;
 
--- Use AND and OR.
+-- Use AND and OR
 SELECT title, price, genres_genre_id
 FROM books
 WHERE (genres_genre_id = (SELECT genre_id FROM genres WHERE name = 'Fantasy' LIMIT 1)
@@ -175,12 +175,12 @@ WHERE (genres_genre_id = (SELECT genre_id FROM genres WHERE name = 'Fantasy' LIM
 OR (genres_genre_id = (SELECT genre_id FROM genres WHERE name = 'Science Fiction' LIMIT 1)
     AND price = 750);
 
--- Use BETWEEN.
+-- Use BETWEEN
 SELECT title, price
 FROM books
 WHERE price BETWEEN 700 AND 1000;
 
--- Use NOT BETWEEN, IN, and NOT IN.
+-- Use NOT BETWEEN, IN, and NOT IN
 SELECT title, price, genres_genre_id, publishers_publisher_id
 FROM books
 WHERE price NOT BETWEEN 700 AND 1000
@@ -189,7 +189,7 @@ OR (genres_genre_id IN (
     )
     AND publishers_publisher_id NOT IN (3, 4));
 
--- Search book titles by a pattern and sort the result.
+-- Search book titles by a pattern and sort the result
 SELECT title, price
 FROM books
 WHERE title LIKE '%the%'

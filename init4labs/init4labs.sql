@@ -62,7 +62,7 @@ CREATE TABLE library_stock (
     books_book_id INT REFERENCES books(book_id)
 );
 
--- Add basic data for the library.
+-- Add basic data for the library
 
 INSERT INTO genres (name) VALUES
 ('Fantasy'),

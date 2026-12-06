@@ -1,6 +1,6 @@
 -- LAB 8: CASE EXPRESSIONS
 
--- Classify books by price.
+-- Classify books by price
 SELECT books.title, books.price,
        CASE
            WHEN books.price < 800 THEN 'Low price'
@@ -10,7 +10,7 @@ SELECT books.title, books.price,
 FROM books
 ORDER BY books.price;
 
--- Classify books by publication year.
+-- Classify books by publication year
 SELECT books.title, books.publication_year,
        CASE
            WHEN books.publication_year IS NULL THEN 'Year unknown'
@@ -21,7 +21,7 @@ SELECT books.title, books.publication_year,
 FROM books
 ORDER BY books.publication_year;
 
--- Classify membership plans by annual fee.
+-- Classify membership plans by annual fee
 SELECT membership_plans.plan_name, membership_plans.annual_fee,
        CASE
            WHEN membership_plans.annual_fee <= 200 THEN 'Low fee'
@@ -31,7 +31,7 @@ SELECT membership_plans.plan_name, membership_plans.annual_fee,
 FROM membership_plans
 ORDER BY membership_plans.annual_fee;
 
--- Count books in each genre and describe the collection size.
+-- Count books in each genre and describe the collection size
 SELECT genres.name,
        COUNT(books.book_id) AS books_count,
        CASE
@@ -45,7 +45,7 @@ ON books.genres_genre_id = genres.genre_id
 GROUP BY genres.genre_id, genres.name
 ORDER BY books_count DESC;
 
--- Count books from each publisher.
+-- Count books from each publisher
 SELECT publishers.name,
        COUNT(books.book_id) AS books_count,
        CASE
@@ -59,7 +59,7 @@ ON books.publishers_publisher_id = publishers.publisher_id
 GROUP BY publishers.publisher_id, publishers.name
 ORDER BY books_count DESC;
 
--- Check the number of copies in the library.
+-- Check the number of copies in the library
 SELECT books.title,
        COALESCE(SUM(library_stock.copies_count), 0) AS copies_total,
        CASE
@@ -73,7 +73,7 @@ ON library_stock.books_book_id = books.book_id
 GROUP BY books.book_id, books.title
 ORDER BY copies_total DESC;
 
--- Select expensive books with CASE in WHERE.
+-- Select expensive books with CASE in WHERE
 SELECT books.title, books.price,
        CASE
            WHEN books.price >= 1000 THEN 'High price'
@@ -86,7 +86,7 @@ WHERE CASE
       END
 ORDER BY books.price DESC;
 
--- Sort genres in a custom order with CASE.
+-- Sort genres in a custom order with CASE
 SELECT genres.name, books.title, books.price
 FROM genres
 INNER JOIN books
@@ -100,7 +100,7 @@ ORDER BY
     END,
     books.title;
 
--- Count expensive and cheaper books in each genre.
+-- Count expensive and cheaper books in each genre
 SELECT genres.name,
        COUNT(books.book_id) AS all_books,
        COUNT(CASE WHEN books.price >= 1000 THEN 1 END) AS expensive_books,
@@ -111,7 +111,7 @@ ON books.genres_genre_id = genres.genre_id
 GROUP BY genres.genre_id, genres.name
 ORDER BY genres.name;
 
--- Count all books and books published from 2020 onward for each publisher.
+-- Count all books and books published from 2020 onward for each publisher
 SELECT publishers.name,
        COUNT(books.book_id) AS all_books,
        COUNT(CASE WHEN books.publication_year >= 2020 THEN 1 END) AS recent_books

@@ -1,6 +1,6 @@
 -- LAB 7: SUBQUERIES AND SET OPERATIONS
 
--- Find the most expensive book.
+-- Find the most expensive book
 SELECT books.title, books.price
 FROM books
 WHERE books.price = (
@@ -8,7 +8,7 @@ WHERE books.price = (
     FROM books
 );
 
--- Find the cheapest book.
+-- Find the cheapest book
 SELECT books.title, books.price
 FROM books
 WHERE books.price = (
@@ -16,7 +16,7 @@ WHERE books.price = (
     FROM books
 );
 
--- Count books in each genre with a subquery.
+-- Count books in each genre with a subquery
 SELECT genres.name,
        (
            SELECT COUNT(*)
@@ -25,7 +25,7 @@ SELECT genres.name,
        )
 FROM genres;
 
--- Find books that cost more than the average book price.
+-- Find books that cost more than the average book price
 SELECT books.title, books.price
 FROM books
 WHERE books.price > (
@@ -33,7 +33,7 @@ WHERE books.price > (
     FROM books
 );
 
--- Find genres with an average book price above the library average.
+-- Find genres with an average book price above the library average
 SELECT genres.name, ROUND(AVG(books.price), 2)
 FROM genres
 INNER JOIN books
@@ -44,7 +44,7 @@ HAVING AVG(books.price) > (
     FROM books
 );
 
--- Find books written by George Orwell using IN.
+-- Find books written by George Orwell using IN
 SELECT books.title, books.price
 FROM books
 WHERE books.authors_author_id IN (
@@ -53,7 +53,7 @@ WHERE books.authors_author_id IN (
     WHERE authors.name = 'George Orwell'
 );
 
--- Find authors who do not have books using NOT IN.
+-- Find authors who do not have books using NOT IN
 SELECT authors.name
 FROM authors
 WHERE authors.author_id NOT IN (
@@ -62,7 +62,7 @@ WHERE authors.author_id NOT IN (
     WHERE books.authors_author_id IS NOT NULL
 );
 
--- Find books more expensive than at least one fantasy book using ANY.
+-- Find books more expensive than at least one fantasy book using ANY
 SELECT books.title, books.price
 FROM books
 WHERE books.price > ANY (
@@ -73,7 +73,7 @@ WHERE books.price > ANY (
     WHERE genres.name = 'Fantasy'
 );
 
--- Find books cheaper than at least one detective book using SOME.
+-- Find books cheaper than at least one detective book using SOME
 SELECT books.title, books.price
 FROM books
 WHERE books.price < SOME (
@@ -84,7 +84,7 @@ WHERE books.price < SOME (
     WHERE genres.name = 'Detective'
 );
 
--- Find the most expensive books that have an author and are not in stock.
+-- Find the most expensive books that have an author and are not in stock
 SELECT books.title, books.price
 FROM books
 WHERE books.price >= ALL (
@@ -102,7 +102,7 @@ AND NOT EXISTS (
     WHERE library_stock.books_book_id = books.book_id
 );
 
--- Combine books that cost at least 1000 or were published from 2024 onward.
+-- Combine books that cost at least 1000 or were published from 2024 onward
 SELECT books.title
 FROM books
 WHERE books.price >= 1000
@@ -112,7 +112,7 @@ FROM books
 WHERE books.publication_year >= 2024
 ORDER BY title;
 
--- Combine fantasy and detective books and keep duplicates.
+-- Combine fantasy and detective books and keep duplicates
 SELECT books.title
 FROM books
 INNER JOIN genres
@@ -126,7 +126,7 @@ ON books.genres_genre_id = genres.genre_id
 WHERE genres.name = 'Detective'
 ORDER BY title;
 
--- Find books by Agatha Christie that cost more than 800 using INTERSECT.
+-- Find books by Agatha Christie that cost more than 800 using INTERSECT
 SELECT books.title
 FROM books
 WHERE books.authors_author_id IN (
@@ -140,7 +140,7 @@ FROM books
 WHERE books.price > 800
 ORDER BY title;
 
--- Find fantasy books that cost at least 800 using EXCEPT.
+-- Find fantasy books that cost at least 800 using EXCEPT
 SELECT books.title
 FROM books
 WHERE books.genres_genre_id IN (
@@ -154,7 +154,7 @@ FROM books
 WHERE books.price < 800
 ORDER BY title;
 
--- Find genres that have expensive or recently published books.
+-- Find genres that have expensive or recently published books
 SELECT genres.name
 FROM genres
 INNER JOIN books
